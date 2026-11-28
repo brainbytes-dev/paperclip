@@ -1,0 +1,43 @@
+# Paperclip admin Worker (FIR-52) — infrastructure config (FIR-57).
+#
+# Rules this file enforces:
+#   * The only public entry point is the admin. custom domain, which sits behind
+#     a Cloudflare Access application with an MFA-required policy.
+#   * workers.dev and preview URLs are disabled so nothing can reach the Worker
+#     without passing Access.
+#   * No secrets live here. Access team domain + AUD tag are set with
+#     `wrangler secret put` (see admin/README.md and admin/.dev.vars.example).
+#   * Account-specific IDs below are placeholders; fill them in locally after
+#     running admin/scripts/provision.sh and do not commit real values if
+#     your policy treats them as sensitive.
+
+name = "paperclip-admin"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+# --- No bypass surfaces -------------------------------------------------------
+workers_dev = false
+preview_urls = false
+
+# --- Public hostname ----------------------------------------------------------
+# custom_domain = true makes Cloudflare create and manage the proxied DNS
+# record for this hostname on deploy. Replace example.com with the real zone.
+routes = [
+  { pattern = "admin.example.com", custom_domain = true },
+]
+
+# --- D1 -----------------------------------------------------------------------
+[[d1_databases]]
+binding = "DB"
+database_name = "paperclip-admin"
+database_id = "00000000-0000-0000-0000-000000000000" # from `wrangler d1 create paperclip-admin`
+migrations_dir = "migrations"
+
+# --- R2 (private: no r2.dev URL, no custom domain) ----------------------------
+[[r2_buckets]]
+binding = "ADMIN_BUCKET"
+bucket_name = "paperclip-admin-private"
+
+[observability]
+enabled = true

@@ -1,0 +1,9 @@
+# Copy to admin/.dev.vars for `wrangler dev`. admin/.dev.vars is gitignored.
+# In production set these with `wrangler secret put <NAME>` — never commit values.
+
+# Zero Trust team domain, e.g. https://<team>.cloudflareaccess.com
+ACCESS_TEAM_DOMAIN=https://your-team.cloudflareaccess.com
+
+# Application Audience (AUD) tag of the "Paperclip Admin" Access application
+# (Zero Trust → Access → Applications → Paperclip Admin → Overview).
+ACCESS_AUD=replace-with-aud-tag

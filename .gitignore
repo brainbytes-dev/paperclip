@@ -60,3 +60,7 @@ tests/release-smoke/playwright-report/
 .superpowers/
 .claude/worktrees/
 .herenow
+
+# Paperclip admin Worker (Cloudflare)
+admin/.dev.vars
+admin/.wrangler/
